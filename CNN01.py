@@ -1,5 +1,5 @@
-from idlelib import history
-
+import matplotlib.pyplot as plt
+import numpy as np
 import tensorflow as tf
 from tensorflow.keras import layers, models
 
@@ -30,25 +30,23 @@ model = models.Sequential([
 ])
 
 # 3. Kompilieren
-model.compile(
-    optimizer='adam',
-    loss='sparse_categorical_crossentropy',
-    metrics=['accuracy']
-)
+# model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
 
 model.summary()
 
 # 4. Training
-history = model.fit(
-    x_train, y_train,
-    epochs=20,
-    batch_size=64,
-    validation_split=0.1,
-)
+# history = model.fit(x_train, y_train, epochs=20, batch_size=64, validation_split=0.1)
+model = tf.keras.models.load_model('CNN01.cifar10.keras')
 
 # 5. Evaluierung
 test_loss, test_acc = model.evaluate(x_test, y_test)
 print(f'Test accuracy:, {test_acc:.2%}')
 
 # 6. Speichern
-model.save('CNN01.cifar10.keras')
+# model.save('CNN01.cifar10.keras')
+
+# 7. Anzeigen
+for i in range(10):
+    plt.imshow(x_test[i])
+    plt.show()
+    prediction = model.predict(x_test[i])
